@@ -697,9 +697,8 @@ class Connection(AbstractChannel):
         Notes:
             This is an RabbitMQ Extension.
         """
-        reason = 'connection blocked, see broker logs'
-        if self.on_blocked:
-            return self.on_blocked(reason)
+        """TODO: Implement this function"""
+        pass
 
     def _on_unblocked(self):
         if self.on_unblocked:

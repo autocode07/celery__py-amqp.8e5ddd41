@@ -35,8 +35,8 @@ re_doc = re.compile(r'^"""(.+?)"""')
 
 
 def add_default(m):
-    attr_name, attr_value = m.groups()
-    return (attr_name, attr_value.strip("\"'")),
+    """TODO: Implement this function"""
+    pass
 
 
 def add_doc(m):

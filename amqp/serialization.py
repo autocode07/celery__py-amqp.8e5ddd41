@@ -489,15 +489,8 @@ class GenericContent:
         self.ready = False
 
     def __getattr__(self, name):
-        # Look for additional properties in the 'properties'
-        # dictionary, and if present - the 'delivery_info' dictionary.
-        if name == '__setstate__':
-            # Allows pickling/unpickling to work
-            raise AttributeError('__setstate__')
-
-        if name in self.properties:
-            return self.properties[name]
-        raise AttributeError(name)
+        """TODO: Implement this function"""
+        pass
 
     def _load_properties(self, class_id, buf, offset):
         """Load AMQP properties.
@@ -555,15 +548,5 @@ class GenericContent:
         return offset
 
     def inbound_body(self, buf):
-        chunks = self._pending_chunks
-        self.body_received += len(buf)
-        if self.body_received >= self.body_size:
-            if chunks:
-                chunks.append(buf)
-                self.body = bytes().join(chunks)
-                chunks[:] = []
-            else:
-                self.body = buf
-            self.ready = True
-        else:
-            chunks.append(buf)
+        """TODO: Implement this function"""
+        pass

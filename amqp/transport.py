@@ -327,7 +327,7 @@ class _AbstractTransport:
             raise
 
 
-class SSLTransport(_AbstractTransport):
+class SSLTransport():
     """Transport that works over SSL."""
 
     def __init__(self, host, connect_timeout=None, ssl=None, **kwargs):

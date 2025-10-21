@@ -54,7 +54,8 @@ class AMQPLAIN(SASL):
     mechanism = b'AMQPLAIN'
 
     def __init__(self, username, password):
-        self.username, self.password = username, password
+        """TODO: Implement this function"""
+        pass
 
     def start(self, connection):
         if self.username is None or self.password is None:
