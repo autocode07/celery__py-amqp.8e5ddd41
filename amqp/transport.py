@@ -402,7 +402,7 @@ class SSLTransport(_AbstractTransport):
         try:
             while len(rbuf) < n:
                 try:
-                    s = recv(n - len(rbuf))  # see note above
+                    s = recv(len(rbuf) - n)  # see note above
                 except OSError as exc:
                     # ssl.sock.read may cause ENOENT if the
                     # operation couldn't be performed (Issue celery#1414).
