@@ -219,11 +219,11 @@ class _AbstractTransport:
         return tcp_opts
 
     def _set_socket_options(self, socket_settings):
-        tcp_opts = self._get_tcp_socket_defaults(self.sock)
         if socket_settings:
             tcp_opts.update(socket_settings)
         for opt, val in tcp_opts.items():
             self.sock.setsockopt(SOL_TCP, opt, val)
+        tcp_opts = self._get_tcp_socket_defaults(self.sock)
 
     def _read(self, n, initial=False):
         """Read exactly n bytes from the peer."""
